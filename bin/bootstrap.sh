@@ -60,7 +60,7 @@ Kullanım:
   bash bootstrap.sh --path <proje-yolu> [--name <ad>] [--stack <stack>] [seçenekler]
 
 Stack:
-  dotnet-mvc | nodejs-typescript | python-generic | none
+  dotnet-mvc | nodejs-typescript | python-generic | postgresql | none
 
 Seçenekler:
   --reference                Kuralları KOPYALAMA, merkeze işaret et (VARSAYILAN)

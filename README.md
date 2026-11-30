@@ -1,9 +1,9 @@
-# claude-context-template (→ Norma) — kuralların tek merkezi (v1.9.3)
+# claude-context-template (→ Norma) — kuralların tek merkezi (v1.10.0)
 
 **BKM'nin bütün depolarının doğuştan aldığı çalışma disiplini: 19 evrensel kural, kapılar ve ortak sözlük — tek yerde.**
 Kural bir depoya kopyalanmaz, işaret edilir; kopyalanan kural bayatlar ve iki gerçek doğar. Depo adı yakında **Norma** (Latince: ölçü, kural) olacak.
 
-*v1.9.3 · 19 kural · ak liste 3.075 sözcük · 37 tüketici depo.*
+*v1.10.0 · 19 kural · ak liste 3.075 sözcük · 37 tüketici depo.*
 
 ## Ne var
 
@@ -13,6 +13,8 @@ Kural bir depoya kopyalanmaz, işaret edilir; kopyalanan kural bayatlar ve iki g
 - **`tools/turkce_tanimlayici_denetimi.py`** — adlandırma kapısı: C#, Razor, JS/TS, Python, PowerShell, SQL, CSS/HTML; Türkçe harf · Türkçe kök ·
   ak liste · biçim · bileşen katmanları; `--tabansiz` ("dokunulan dosya tamamen temiz"), `sozlesme_adlari` (tel/kolon adı borcu), test adları kapı dışı.
   `tools/kod-sozcukleri.txt` çekirdek sözlük — dilin sözcüğü buraya, alan adı tüketicinin ek dosyasına.
+- **`tools/token-olcum/`** — alt-ajan token ölçümü (sabit yük, kol karşılaştırma; yalnız stdlib). "Bu araç/kural token kazandırır" iddiası
+  ölçülmeden kurala girmez: önce bu araçla ölç. Kullanım: `tools/token-olcum/README.md`.
 - **`bin/`** — `bootstrap` (yeni depo kurulumu), `harvest` (yerel kuralı merkeze terfi), `durum.sh` (ekosistem sapma ölçümü), `bildirim-dagit`.
 - **`docs/TUKETICI-REHBERI.md`** — bir depo bu merkezi nasıl tüketir; **`CHANGELOG.md`** — her sürüm ölçümüyle.
 
@@ -135,6 +137,7 @@ ReportHub pilot oturumunun öğrendikleri template'e taşındı:
 | `dotnet-mvc` | ASP.NET Core MVC + EF Core + SQL Server, Razor, Stored Procedure, vanilla JS, Tailwind |
 | `nodejs-typescript` | Node.js + TypeScript (Express / Fastify / Next.js agnostic) |
 | `python-generic` | Python 3 (Django / FastAPI / Flask agnostic) |
+| `postgresql` | PostgreSQL katalog sorguları (tek dosya). **Tek başına seçilir; `dotnet-mvc` ile birleştirilemez** (bkz. CHANGELOG 1.10.0 "Boşluk") |
 | `none` | Stack-bağımsız, sadece universal + project-özel |
 
 Yeni stack: `templates/.claude/rules/stacks/<ad>/` altına `.md` kurallar + bootstrap script'in stack case'ine ekle.

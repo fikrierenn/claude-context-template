@@ -2,6 +2,49 @@
 
 Bicim: [Keep a Changelog](https://keepachangelog.com) · Surumleme: [SemVer](https://semver.org)
 
+## [1.10.0] - 2026-12-01
+
+### Eklendi (NexusFlow #272 token ekonomisi — yalnız ÖLÇÜLMÜŞ iyileştirmeler, taze alt-ajan + gerçek token sayısı)
+- **`tools/token-olcum/token_usage.py`** (+ `test_token_usage.py`, `ornek-sorular.json`, `README.md`): alt-ajan dökümlerinden
+  (`~/.claude/projects/<proje>/<oturum>/subagents/agent-*.jsonl`) araç çağrısı · sabit yük · bağlam büyümesi · toplam işlenen · süre ·
+  doğruluk. Yalnız stdlib, yalnız okur. Kaynak: NexusFlow `scripts/token_usage.py` (#279), NexusFlow yolu/kimliği ayıklandı, test geçti.
+  **Kullanım** (SANAL-FIKRI dahil, merkez klonundan): `python <merkez>/tools/token-olcum/token_usage.py fixed-load [--match <proje>]`
+  (geçmişten ajan türü başına sabit yük, token harcamaz) · `… prompts --questions Q.json --arm ARM` · `… report --questions Q.json --dir <oturum>/subagents`.
+  Test: `python <merkez>/tools/token-olcum/test_token_usage.py`. `report` yapılandırılmış (soru × kol) çiftlerinden biri eksikse TOPLAM basmaz, çıkış 2 verir.
+- **`_universal/agent-usage.md` §7 "Sabit Yük"** + §1 düzeltmesi: tipli ajan çağır, `tools:` listesi zorunlu, sabit yükü ölç, küçük işi ana oturumda yap.
+  Yeni dosya açılmadı (her evrensel satır her oturumda token öder; bootstrap'in `UNIVERSAL_FILES` listesi de değişmedi).
+- **`stacks/dotnet-mvc/csharp-roslyn.md`**: C# çağıran/başvuru/tanım sorusu → ana oturumda tek Roslyn çağrısı, ajan açma (ölçüm: ≈0,25k token; alt-ajanda kazanç ölçülemedi, kurala yazılmadı).
+- **`bootstrap.ps1` `-Stack postgresql` kabul eder** (ValidateSet + yardım metni; CLAUDE.md şablon bloğu olmayan yığın `none` bloğuna düşer); `bootstrap.sh` yardım metni güncellendi.
+- **`stacks/postgresql/postgresql-katalog.md`** (yeni yığın): şema/bağımlılık sorusu → yerel veritabanı kataloğu salt okuma, Grep değil
+  (ölçüm: araç çağrısı 23→4, işlenen −%52, doğruluk aynı; n=1, tek proje).
+
+### Ölçüm (BT-FIKRI geçmişi, 01.12.2026, `fixed-load`, 2.905 döküm) — NexusFlow bulgusunu DARALTTI
+- `general-purpose` sabit yükü her projede yüksek (spawn medyanı ≈62k, n=687): NexusFlow'un ≈65k bulgusu tutuyor.
+- **"Tipli ajan ≈12k" evrensel DEĞİL.** NexusFlow/araclar'da 10–12k; reporthub'da `code-explorer` 76k, `code-reviewer` 106k,
+  `security-reviewer` 109k (aynı projede `general-purpose` 103k); duaasistan'da tipli ≈ `general-purpose` (38k). Bu yüzden kural
+  "tipli = ≈12k" demez, "ölç" der. Neden doğrulanmadı (olası: proje talimatları); ayrı ölçüm işi.
+- `Explore` medyanı 29k (n=42): NexusFlow'daki "Explore ≈65k" ifadesi buraya alınmadı.
+- Şablonun 29 ajanından 12'sinde `tools:` listesi yok (api-auth-auditor, bundle-guardian, code-optimizer*, code-reviewer, code-simplifier,
+  comment-analyzer, nextjs-component-reviewer, pr-test-analyzer, security-reviewer, silent-failure-hunter, type-design-analyzer):
+  listesiz ajan tüm araçları alır. Düzeltme ÖLÇÜLMEDİ → bu sürümde ajan tanımlarına dokunulmadı (issue).
+
+### Alınmadı (ölçüm sonucu, bilerek)
+- **Python pyright ve TypeScript language-server (LSP) kuralları EKLENMEDİ**: ölçümde Grep'e yenildi (NexusFlow #281). Şablonda "LSP kullan" yönergesi yazılmaz.
+- Kod haritası (eşit bağlam büyümesi), `verify.sh`/`CLAUDE.md` düzenlemeleri: NexusFlow'a özgü.
+
+### Mevcut projeler bunu nasıl alır (kurulum mekanizması VAR; iki sınırı doğrulandı)
+- **Evrensel kural (`agent-usage.md`)**: referans kipli projede merkezden okunur → merkez klonu güncellenince (esitle ile ya da `git pull`)
+  hemen geçerli, proje tarafında iş yok. `--copy` kipli projede `bootstrap --update` gerekir.
+- **Stack kuralları**: proje CLAUDE.md'sinin merkez bloğu stack dosyalarını ADIYLA listeler ve liste bootstrap anında üretilir; var olan
+  dosyanın değişmesi anında geçer, **YENİ dosya (`csharp-roslyn.md`) yalnız `--update` ile listeye girer**:
+  `bash <merkez>/bin/bootstrap.sh --path <proje> --stack dotnet-mvc --update` (PowerShell: `bootstrap.ps1 -ProjectPath <proje> -Stack dotnet-mvc -Update`).
+- **Boşluk 1 — tek yığın:** `--stack` tek değerlidir. `--update --stack postgresql` listeyi YALNIZ postgresql dosyasıyla değiştirir
+  (temp projede doğrulandı: `csharp-*` listeden düştü). .NET + PostgreSQL bir proje (NexusFlow) iki yığını birlikte alamaz; geçici çözüm:
+  `postgresql-katalog.md`'nin merkez yolunu proje CLAUDE.md'sinde merkez bloğunun DIŞINA elle yazmak. Kalıcı çözüm (`--stack a,b`) bu sürümde yok → issue.
+- **Boşluk 2 — `--update` yığını hatırlamaz (mevcut hata, bu sürümle gelmedi):** `--stack` verilmezse `Stack: none` sayılır ve merkez bloğundan
+  stack dosyaları SESSİZCE silinir (temp projede doğrulandı). `bin/update-all.sh` `--stack` geçirmeden çağırdığı için `projects.txt` projelerinde
+  (BkmArgus, Operax, reporthub) toplu güncelleme stack kurallarını düşürür. O yüzden yığınlı projeler tek tek `--stack` ile güncellenir → issue.
+
 ## [1.9.3] - 2026-09-25
 
 ### Düzeltildi (Solum ölçümü — kabuk dize lexer'ı)

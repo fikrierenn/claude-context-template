@@ -4,7 +4,7 @@ _Ana ajanın işleri alt-ajanlara (subagent) NASIL dağıtacağını ve hangi mo
 
 ## 1. Temel İlke
 
-**`general-purpose`'u varsayılan yapma.** Her iş için en dar kapsamlı, en uygun özelleşmiş ajanı seç. Özel ajan yoksa `general-purpose` kullan **ama model'i işe göre `model` parametresiyle elle ata** — varsayılana bırakma.
+**`general-purpose`'u varsayılan yapma.** Her iş için en dar kapsamlı, en uygun özelleşmiş (tipli) ajanı seç. Tipli ajan yoksa: kısa işi ana oturumda yap (§7); iş spawn'ın sabit yükünü ödeyecek kadar büyükse `general-purpose` kullan **ama model'i işe göre `model` parametresiyle elle ata** — varsayılana bırakma.
 
 ## 2. Model Katmanı Seçimi (ZORUNLU farklılaştırma)
 
@@ -51,6 +51,15 @@ Done tanımı: <ne dönünce bitmiş sayılır>
 Raporla: <istenen çıktı format>
 ```
 
+## 7. Sabit Yük (ölçülü — varsayma, ölç)
+
+Her spawn iş başlamadan **sabit yük** öder: araç şemaları + ajan istemi + proje talimatları (CLAUDE.md).
+- `general-purpose` ve `tools:` listesi olmayan ajan tüm araç/Skill/MCP şemalarını alır; `tools:` listeli tipli ajan almaz.
+- NexusFlow #272: `general-purpose` ≈65k, `tools:` listeli tipli ≈12k (spawn başına ≈−53k). BT-FIKRI geçmişi `general-purpose` için tutarlı (687 spawn, medyan ≈62k). **Tipli ajanın yükü projeye göre ≈10k–110k:** reporthub'da tipli ajanlar (76–109k) `general-purpose` (103k) kadar ağır; neden doğrulanmadı (olası: proje talimatları).
+- Kural: tipli ajan tanımında `tools:` listesi zorunlu. Sabit yükü `python <merkez>/tools/token-olcum/token_usage.py fixed-load --match <proje>` ile ölç; "tipli = ≈12k" varsayma.
+- Küçük arama/okuma işinde sabit yük işin kendisinden büyük olabilir: ana oturumda doğrudan yap.
+
 ## İlişkili
+- `tools/token-olcum/README.md` — ölçüm aracı (sabit yük, kol karşılaştırma).
 - `.claude/rules/session-memory.md` — sub-agent prompt disiplini.
 - Proje agent'ları: `.claude/agents/*.md`.

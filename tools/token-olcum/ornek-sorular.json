@@ -1,0 +1,31 @@
+{
+ "_comment": "Biçim örneği — içerik bir depoya özgü olmalı. 'expect' öğeleri 'a|b' ile alternatif sayılır; hepsi ajanın son cevabında (büyük/küçük harf duyarsız) geçmeli. Doğru cevabı koşudan ÖNCE yaz. 'arms[].rule' ajan isteminin sonuna eklenir: kolları ayıran tek şey bu kural olmalı.",
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bu depoda (çalışma dizini) 'OrnekServis.Hesapla' metodunu çağıran her yeri dosya:satır (çağıran metot) olarak listele; başka bir şey yazma.",
+   "expect": [
+    "SiparisServisi.cs",
+    "RaporServisi.cs:42|RaporuHazirla"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bu depoda 'siparisler' tablosuna yazan her INSERT'i dosya:satır ve içeren metotla listele. Kısa tut.",
+   "expect": [
+    "SiparisDeposu.cs",
+    "120"
+   ]
+  }
+ ],
+ "arms": [
+  {
+   "id": "base",
+   "rule": "Kısıt: yalnız Grep, Glob ve Read kullan (başka araç yok)."
+  },
+  {
+   "id": "arac",
+   "rule": "Kısıt: sorunun cevabı için önce <denenen araç/kural>'ı kullan; yetmezse Grep/Read'e dön."
+  }
+ ]
+}

@@ -16,3 +16,7 @@ dist/
 docs/sunum/_icons_red/
 docs/sunum/package.json
 docs/sunum/package-lock.json
+
+# Python
+__pycache__/
+*.pyc
