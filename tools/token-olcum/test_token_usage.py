@@ -78,6 +78,14 @@ with tempfile.TemporaryDirectory() as tmp:
     check("report ok", rc == 0 and "Q1 | base" in out)
     check("report facts 2/3 with alternation", "2/3" in out)
 
+    # Yapılandırılmış (soru x kol) çiftlerinden biri eksikse TOPLAM basılmaz, çıkış 2.
+    qf2 = d / "q2.json"
+    qf2.write_text(json.dumps({
+        "questions": [{"id": "Q1", "text": "t", "expect": ["445"]}],
+        "arms": [{"id": "base", "rule": "r"}, {"id": "arac", "rule": "r"}]}), encoding="utf-8")
+    rc, out, err = run_cli("report", "--questions", str(qf2), "--dir", str(d))
+    check("report missing arm cell fails", rc == tu.EXIT_EMPTY and "Q1 arac" in err and "TOPLAM" not in out)
+
     rc, _, err = run_cli("report", "--questions", str(qf), "--dir", str(d / "yok"))
     check("report empty dir fails", rc == tu.EXIT_EMPTY)
     write_agent(d, "bbb", "baska aciklama", rows)

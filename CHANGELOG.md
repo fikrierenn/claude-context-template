@@ -10,10 +10,11 @@ Bicim: [Keep a Changelog](https://keepachangelog.com) · Surumleme: [SemVer](htt
   doğruluk. Yalnız stdlib, yalnız okur. Kaynak: NexusFlow `scripts/token_usage.py` (#279), NexusFlow yolu/kimliği ayıklandı, test geçti.
   **Kullanım** (SANAL-FIKRI dahil, merkez klonundan): `python <merkez>/tools/token-olcum/token_usage.py fixed-load [--match <proje>]`
   (geçmişten ajan türü başına sabit yük, token harcamaz) · `… prompts --questions Q.json --arm ARM` · `… report --questions Q.json --dir <oturum>/subagents`.
-  Test: `python <merkez>/tools/token-olcum/test_token_usage.py`.
+  Test: `python <merkez>/tools/token-olcum/test_token_usage.py`. `report` yapılandırılmış (soru × kol) çiftlerinden biri eksikse TOPLAM basmaz, çıkış 2 verir.
 - **`_universal/agent-usage.md` §7 "Sabit Yük"** + §1 düzeltmesi: tipli ajan çağır, `tools:` listesi zorunlu, sabit yükü ölç, küçük işi ana oturumda yap.
   Yeni dosya açılmadı (her evrensel satır her oturumda token öder; bootstrap'in `UNIVERSAL_FILES` listesi de değişmedi).
 - **`stacks/dotnet-mvc/csharp-roslyn.md`**: C# çağıran/başvuru/tanım sorusu → ana oturumda tek Roslyn çağrısı, ajan açma (ölçüm: ≈0,25k token; alt-ajanda kazanç ölçülemedi, kurala yazılmadı).
+- **`bootstrap.ps1` `-Stack postgresql` kabul eder** (ValidateSet + yardım metni; CLAUDE.md şablon bloğu olmayan yığın `none` bloğuna düşer); `bootstrap.sh` yardım metni güncellendi.
 - **`stacks/postgresql/postgresql-katalog.md`** (yeni yığın): şema/bağımlılık sorusu → yerel veritabanı kataloğu salt okuma, Grep değil
   (ölçüm: araç çağrısı 23→4, işlenen −%52, doğruluk aynı; n=1, tek proje).
 

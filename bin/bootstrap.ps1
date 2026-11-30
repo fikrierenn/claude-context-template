@@ -15,7 +15,7 @@
     Proje adı (CLAUDE.md ve şablonlarda kullanılır).
 
 .PARAMETER Stack
-    Stack kuralı: dotnet-mvc | nodejs-typescript | python-generic | none
+    Stack kuralı: dotnet-mvc | nodejs-typescript | python-generic | postgresql | none
 
 .PARAMETER IncludeTurkish
     Türkçe UI kuralını ekle (varsayılan: evet).
@@ -45,7 +45,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$ProjectPath,
     [string]$ProjectName,
-    [ValidateSet('dotnet-mvc','nodejs-typescript','python-generic','none')]
+    [ValidateSet('dotnet-mvc','nodejs-typescript','python-generic','postgresql','none')]
     [string]$Stack = 'none',
     [switch]$IncludeTurkish = $true,
     [switch]$EnablePreCommitHook,
@@ -406,6 +406,7 @@ if (-not $Update) {
     }
 
     $b = $stackBlocks[$Stack]
+    if (-not $b) { $b = $stackBlocks['none'] }   # postgresql gibi CLAUDE.md sablon blogu olmayan yigin
     $additional = if ($IncludeTurkish) { "`n`n6. **Turkce UI.** Detay: ``.claude/rules/turkish-ui.md``." } else { "" }
 
     $claudeDst = "$ProjectPath/CLAUDE.md"

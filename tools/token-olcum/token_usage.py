@@ -195,9 +195,12 @@ def cmd_report(args) -> int:
     rows = []
     totals: dict[str, list] = {}
     matched = 0
+    missing: list[str] = []
     for q in data["questions"]:
         for arm in data["arms"]:
             hits = [r for r in runs if match_run(r, q["id"], arm["id"])]
+            if not hits:
+                missing.append(f"{q['id']} {arm['id']}")
             for r in hits:
                 matched += 1
                 got, want = facts_found(r, q.get("expect", []))
@@ -212,6 +215,11 @@ def cmd_report(args) -> int:
                 t[5] += want
     if matched == 0:
         print("açıklaması '<soru> <kol>' ile eşleşen ajan yok", file=sys.stderr)
+        return EXIT_EMPTY
+    if missing:  # eksik hücreyle kol toplamı farklı soru kümelerini karşılaştırır: toplam basma, hata ver
+        _print_table(header, rows)
+        print("eksik (soru kol): " + ", ".join(missing) + " — TOPLAM basılmadı; açıklaması '<soru> <kol>' olan ajan yok",
+              file=sys.stderr)
         return EXIT_EMPTY
     for arm_id, t in totals.items():
         rows.append(["TOPLAM", arm_id, "", str(t[0]), "", fmt_k(t[1]), fmt_k(t[2]), f"{t[3]:.0f} sn", f"{t[4]}/{t[5]}"])
