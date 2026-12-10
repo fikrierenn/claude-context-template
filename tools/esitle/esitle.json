@@ -20,7 +20,8 @@
     { "name": "sqlcli", "hub": "sqlcli.git" },
     { "name": "MIMBAL", "hub": "dizustu/MIMBAL.git" },
     { "name": "Solum", "hub": "solum.git" },
-    { "name": "claude-context-template", "hub": "claude-context-template.git" }
+    { "name": "claude-context-template", "hub": "claude-context-template.git" },
+    { "name": "egitimportal", "hub": "egitimportal.git" }
   ],
   "secretPatterns": [
     "(^|/)\\.env(\\.[^/]*)?$",
